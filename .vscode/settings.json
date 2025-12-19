@@ -1,0 +1,44 @@
+{
+    "editor.formatOnSave": true,
+    "editor.suggest.snippetsPreventQuickSuggestions": false,
+    "dotnetAcquisitionExtension.sharedExistingDotnetPath": "/home/hxf0223/dotnet6/dotnet",
+    "cmake.generator": "Ninja",
+    "cmake.languageSupport.enableFileAPI": true,
+    "cmake.languageSupport.dotnetPath": "/home/hxf0223/dotnet6/dotnet",
+    "cmake.buildDirectory": "${workspaceFolder}/build",
+    "cmake.configureSettings": {
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
+    },
+    "C_Cpp.intelliSenseEngine": "disabled",
+    "C_Cpp.autocomplete": "disabled", // So you don't get autocomplete from both extensions.
+    "C_Cpp.errorSquiggles": "disabled", // So you don't get error squiggles from both extensions (clangd's seem to be more reliable anyway).
+    "clangd.path": "/usr/bin/clangd",
+    "clangd.onConfigChanged": "restart",
+    "clangd.restartAfterCrash": true,
+    "clangd.checkUpdates": false,
+    "clangd.arguments": [
+        "--log=error",
+        "--pretty",
+        "--clang-tidy",
+        "--background-index=false", // 改为false，明显加快outline的加载
+        "--pch-storage=memory", // 添加该选项，明显加快outline的加载
+        "--all-scopes-completion",
+        "--completion-style=detailed",
+        "--header-insertion=iwyu",
+        "--compile-commands-dir=${workspaceFolder}/build"
+    ],
+    "files.exclude": { // 排除文件和文件夹,使它们在资源管理器中不可见
+        "**/.git": true,
+        "**/build": false,
+        "**/.cache": true,
+    },
+    "search.exclude": { // 排除文件和文件夹,使它们不在搜索结果中不可见
+        "**/.git": true,
+        "**/build": true,
+    },
+    "files.watcherExclude": { // 排除文件和文件夹,使它们不被文件监视器监控,从而减少性能开销,赞
+        "**/build/**": true,
+        "**/.git/**": true,
+        "**/.cache/**": true,
+    },
+}
